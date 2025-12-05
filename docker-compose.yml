@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: mini-crm-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./crm.db:/app/crm.db
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
